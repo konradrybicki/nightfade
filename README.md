@@ -8,11 +8,12 @@ An iOS and watchOS app that pauses Spotify or Apple Music when you fall asleep.
 
 | Mode | How it works | Sleep analytics |
 |---|---|---|
-| **AirPods** | Guides you to turn on the AirPods' built-in sleep detection | — |
 | **Apple Watch** | The Watch app detects sleep from heart rate and motion, and the iPhone pauses playback | ✓ |
 | **Timer** | Playback stops after a set time | ✓ |
 
 Works with **Apple Music** and **Spotify** (Spotify needs Premium).
+
+There's no AirPods mode: AirPods with built-in sleep detection can already pause music on their own, so onboarding tells those users up front.
 
 ## Requirements
 
