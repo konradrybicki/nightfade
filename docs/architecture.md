@@ -4,18 +4,18 @@ Decisions made so far, before implementation. Update this file when a decision c
 
 ## Modes
 
-The user picks one of three modes:
+The user picks one of two modes:
 
 | Mode | Who pauses playback | Analytics |
 |---|---|---|
-| **AirPods** | The system (AirPods sleep detection) | Locked: iOS gives apps no signal when this happens |
 | **Apple Watch** | Our watchOS app detects sleep, the iPhone pauses | Exact moment of sleep detection and pause |
 | **Timer** | Our app (Apple Music) or our backend (Spotify) | Exact stop time |
 
-### AirPods
-- iOS doesn't expose the AirPods "fell asleep" signal to third-party apps.
-- There's no supported deep link to the AirPods settings page (`App-prefs:` URLs are rejected in review), so the app shows a step-by-step guide.
-- Device detection: `AVAudioSession.currentRoute` shows that Bluetooth headphones are connected and their user-given name, but not the model. Guess from the name, then let the user confirm the model.
+### No AirPods mode
+AirPods sleep detection was dropped as a mode (December 2026). Onboarding shows one notice before login instead.
+- The system pauses playback itself, and iOS gives third-party apps no signal when it does, so the app could add nothing: no session, no analytics.
+- Apps can't read the *Pause Media When Falling Asleep* setting, and `AVAudioSession.currentRoute` gives only "Bluetooth headphones" plus a user-set name, not the model.
+- With both on, the AirPods may pause the music before NightFade does, so the notice tells users to pick one.
 
 ### Apple Watch
 - The Watch app runs an `HKWorkoutSession`, which keeps it running all night, and detects sleep from heart rate and wrist motion. Thresholds need tuning on real nights.

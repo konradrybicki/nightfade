@@ -12,9 +12,10 @@ Scope of the first release. Technical background lives in [architecture.md](arch
   - If access is denied, a hint pointing to iOS Settings.
 
 ### 2. Onboarding
+- **AirPods notice**, right after the welcome screen and before the service choice and login: AirPods with sleep detection can pause music on their own, so users should use one or the other. Shown before login so people who prefer AirPods don't sign in for nothing. Information only, a single Continue.
 - Choosing the music service (see 1).
-- **Mode selection:** AirPods / Apple Watch / Timer, each with a short explanation.
-  - **AirPods:** lists the AirPods models that support sleep detection, then waits for AirPods to connect (detected from the audio route). The model can't be read reliably, so the app doesn't guess it.
+- **Mode selection:** Apple Watch / Timer, each with a short explanation.
+  - **Spotify without Premium:** both modes need Premium, so the fallback offered is switching to Apple Music.
   - **Apple Watch:** checks that a Watch is paired and that the NightFade Watch app is installed (WatchConnectivity), and continues on its own once both are true.
 - **Permissions**, asked only when needed: MusicKit, HealthKit heart rate (Watch mode only).
 - The analytics opt-out shown or explained (see 6).
@@ -27,7 +28,6 @@ Scope of the first release. Technical background lives in [architecture.md](arch
 
 ### 4. Mode screen (main screen)
 - Shows the current mode, and lets the user change it.
-- **AirPods:** an information screen with step-by-step instructions to turn on *Pause media when falling asleep*.
 - **Apple Watch:** instructions for the Watch app, a **"Start session"** button and a live status (monitoring / paused at 23:41 / iPhone unreachable).
 - **Timer:** pick a duration, start/cancel, countdown.
 - All modes share one **session state**: idle → armed → monitoring → sleep detected → pausing → paused / failed / cancelled.
@@ -36,7 +36,6 @@ Scope of the first release. Technical background lives in [architecture.md](arch
 - **The main chart:** a timeline of the night with when the music started, when the user fell asleep and when the music paused. Only moments NightFade records itself, no HealthKit sleep stages.
 - **Stats:** time listened before falling asleep, fall-asleep time, pause time, delay between sleep and pause, and 7-night averages.
 - A **session history** list, each session with its details.
-- **AirPods mode:** a locked state ("Available in Watch or Timer mode"), because iOS gives apps no signal when AirPods pause playback.
 - Sessions stored in SwiftData, synced through iCloud later (needs the paid developer account).
 
 ### 6. Profile and settings

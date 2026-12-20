@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-NightFade (formerly SleepyTune) is an iOS and watchOS app that pauses Spotify or Apple Music when the user falls asleep. It has three modes: AirPods, Apple Watch and Timer. Read `docs/features.md` for the scope and build order, `docs/architecture.md` before designing features and `docs/conventions.md` before branching or committing.
+NightFade (formerly SleepyTune) is an iOS and watchOS app that pauses Spotify or Apple Music when the user falls asleep. It has two modes: Apple Watch and Timer. There is no AirPods mode: onboarding only tells AirPods users that their AirPods can already do this on their own. Read `docs/features.md` for the scope and build order, `docs/architecture.md` before designing features and `docs/conventions.md` before branching or committing.
 
 ## Layout
 - `NightFade/`: iOS app target. Folder-synchronized group, so new files on disk are picked up automatically, with no `project.pbxproj` edits.
